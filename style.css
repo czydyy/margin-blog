@@ -1,0 +1,66 @@
+:root {
+  --ink: #203d38;
+  --muted: #53685f;
+  --accent: #98412a;
+  --line: #cdd6c9;
+  --serif: "Songti SC", "Noto Serif CJK SC", SimSun, Georgia, serif;
+  font: 100%/1.75 "Microsoft YaHei", "PingFang SC", sans-serif;
+  color: var(--ink);
+  background: #fafbf6;
+}
+* { box-sizing: border-box; }
+body { max-width: 1220px; margin: auto; padding: 0 clamp(1rem, 5vw, 5rem); }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+header, nav, .brand { display: flex; align-items: center; }
+header { height: 76px; justify-content: space-between; border-bottom: 1px solid var(--line); }
+nav { gap: 2rem; }
+nav a:hover, .return:hover { color: var(--accent); text-decoration: underline; }
+.brand { gap: .65rem; font: bold 1.35rem var(--serif); }
+.brand i { background: var(--ink); color: white; padding: .25rem .45rem; border-radius: 7px 2px; font-style: normal; }
+.hero {
+  isolation: isolate; position: relative; overflow: hidden; margin: 1.6rem 0 3rem;
+  padding: clamp(2rem, 5vw, 4rem); border-radius: 4px;
+  background: #e8eee1;
+}
+.hero > div:first-child { position: relative; z-index: 1; }
+.kicker { font: 600 .875rem Georgia, serif; color: #50644f; letter-spacing: .22em; }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.4; }
+.hero h1 { font-size: clamp(4.5rem, 8vw, 7.5rem); letter-spacing: -.07em; margin: 0; }
+.hero h1 span { color: #a6472c; }
+.intro { font-size: 1.125rem; margin: .4rem 0 1.4rem; }
+.browse { display: inline-block; background: var(--ink); color: #fff; padding: .48rem 1.3rem; border-radius: 3px; }
+.browse:hover { background: #375c4f; }
+.landscape { position: absolute; inset: 0 0 0 48%; overflow: hidden; background: linear-gradient(130deg, transparent 25%, #ccdbc9); }
+.sun { position: absolute; left: 54%; top: 15%; width: 22%; aspect-ratio: 1; border-radius: 50%; background: #d98a65; }
+.ridge { position: absolute; inset: 0; background: var(--rock); clip-path: polygon(0 100%, 0 85%, 13% 74%, 24% 69%, 35% 54%, 44% 49%, 54% 34%, 65% 42%, 78% 26%, 90% 41%, 100% 32%, 100% 100%); }
+.far { --rock: #a4bdab; }
+.middle { --rock: #668e7f; transform: scaleX(-1) translateY(17%); }
+.near { --rock: #355e53; transform: translateY(36%); background: repeating-linear-gradient(112deg, #355e53 0 4px, #3b645a 4px 5px); }
+h2 { font-size: 1.6rem; }
+.entries { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.entry { display: block; padding: clamp(1.25rem, 3vw, 2.2rem); background: white; border: 1px solid var(--line); border-radius: 5px; }
+.entry:hover { border-color: #75907e; box-shadow: 0 6px 18px #25453610; }
+.tile { display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: 1.25rem; border-radius: 50%; }
+.code { background: #dceae0; font: bold 1.2rem Consolas, monospace; }
+.pen { background: #f6e7d8; color: #834b35; font: italic 1.6rem Georgia, serif; }
+.meta, footer { font-size: .875rem; color: var(--muted); }
+.meta span { margin: 0 .3rem; color: #8e9e90; }
+.entry h3 { font-size: clamp(1.25rem, 2vw, 1.7rem); margin: .6rem 0; }
+.entry p, #about p { margin: 0; color: var(--muted); }
+#about { display: grid; grid-template-columns: 1fr 3fr; gap: 1.5rem; border-top: 1px solid var(--line); margin-top: 3rem; padding: 1.6rem 0; }
+#about h2 { margin: 0; }
+footer { margin-top: 2rem; border-top: 1px solid var(--line); padding: 1.4rem 0; }
+.story { max-width: 43rem; margin: clamp(2rem, 5vw, 4.5rem) auto; }
+.story h1 { font-size: clamp(2.15rem, 5vw, 3.5rem); margin: .6rem 0 2rem; }
+.story article > p:first-of-type { border-left: 3px solid #9bb49e; padding: .35rem 0 .35rem 1rem; color: var(--muted); }
+.story p { line-height: 2; font-size: 1.1rem; }
+.story h2 { margin: 2.2rem 0 .5rem; }
+.return { display: inline-block; border-bottom: 1px solid; margin-top: 1.4rem; }
+@media (max-width: 680px) {
+  header { height: 64px; }
+  .hero { margin: 1rem 0 2rem; padding: 1.6rem 1.4rem 6.4rem; }
+  .landscape { inset: auto 0 0 38%; height: 9rem; }
+  .entries, #about { grid-template-columns: 1fr; }
+  #about { gap: .8rem; }
+}
