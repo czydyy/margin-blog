@@ -1,16 +1,19 @@
 <!doctype html>
 <html lang="zh-CN">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>页边 · 技术与写作笔记</title>
-<meta name="description" content="页边，关于技术、工具与写作的中文博客。">
-<link rel="stylesheet" href="style.css">
-<header><a class="brand" href="index.html"><i aria-hidden="true">&gt;_</i>页边</a><nav><a href="#articles">文章</a><a href="#about">关于</a></nav></header>
-<main>
-<section class="hero"><div><p class="kicker" lang="en">MARGIN NOTES</p><h1>页边<span aria-hidden="true">_</span></h1><p class="intro">关于技术、工具与写作的笔记。</p><a class="browse" href="#articles">浏览文章</a></div>
-<div class="board" aria-hidden="true"><i class="chip">&gt;_</i></div></section>
-<section id="articles"><h2>文章目录</h2><div class="entries">
-<a class="entry" href="posts/reading-code.html"><span class="tile code" aria-hidden="true">&lt;/&gt;</span><div class="meta">技术笔记 <span>／</span> <time datetime="2026-11-28">2026.11.28</time></div><h3>读陌生代码，从一次调用开始</h3><p>沿着一个输入走到输出，画出第一张读得懂的调用图。</p></a>
-<a class="entry" href="posts/keeping-notes.html"><span class="tile pen" aria-hidden="true">Aa</span><div class="meta">写作手记 <span>／</span> <time datetime="2026-11-28">2026.11.28</time></div><h3>给笔记起一个能找回来的名字</h3><p>从一道具体的问题开始，让今天的记录在下个月依然有用。</p></a>
-</div></section>
-<section id="about"><h2>关于页边</h2><p>从一次函数调用，到一个文件名的排序规则。这里收集折腾代码和工具时遇到的小问题，记下可以亲手验证的答案。</p></section>
-</main><footer>页边 · Margin Notes</footer></html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>博客 · 工程实践与技术风险</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="index.html"><i aria-hidden="true"></i>博客</a>
+<nav aria-label="主导航"><a href="index.html#articles">文章</a><a href="https://github.com/czydyy/margin-blog">GitHub</a></nav></header>
+<main id="articles"><h1 class="sr">博客文章</h1>
+<section class="feature" aria-labelledby="feature-title">
+<div><div class="meta"><b>技术风险 · 案例研读</b><time datetime="2026-11-28">2026.11.28</time></div><h2 id="feature-title"><a href="posts/cloudflare-rule-rollout.html">一条防火墙规则，为什么会引发全球故障？</a></h2>
+<p>重读 Cloudflare 2019 年 7 月的故障复盘，沿着规则测试、全网发布和紧急回退三个环节，看看一次变更的影响是怎样扩大的。</p><a class="read" href="posts/cloudflare-rule-rollout.html">阅读全文</a></div>
+<figure><figcaption>分批发布示意</figcaption><div class="flow"><span>规则变更</span><i></i><span>小流量验证</span><i></i><span>逐批扩大范围</span></div></figure></section>
+<section class="archive"><h2>更多文章</h2><div class="entries"><article class="entry"><div class="meta"><b>工程实践</b><time datetime="2026-11-28">2026.11.28</time></div><h3><a href="posts/reading-code.html">读陌生代码，从一次调用开始</a></h3><p>沿着一个输入走到输出，画出第一张读得懂的调用图。</p></article><article class="entry"><div class="meta"><b>知识管理</b><time datetime="2026-11-28">2026.11.28</time></div><h3><a href="posts/keeping-notes.html">给笔记起一个能找回来的名字</a></h3><p>从一道具体的问题开始，让今天的记录在下个月依然有用。</p></article></div></section></main>
+<footer><a href="index.html">博客</a><a href="https://github.com/czydyy/margin-blog">GitHub 仓库</a></footer>
+</body></html>
