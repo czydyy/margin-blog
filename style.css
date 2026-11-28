@@ -3,7 +3,8 @@
   --muted: #53685f;
   --accent: #98412a;
   --line: #cdd6c9;
-  --serif: "Songti SC", "Noto Serif CJK SC", SimSun, Georgia, serif;
+  --heading: "Microsoft YaHei", "PingFang SC", sans-serif;
+  --mono: Consolas, "Courier New", monospace;
   font: 100%/1.75 "Microsoft YaHei", "PingFang SC", sans-serif;
   color: var(--ink);
   background: #fafbf6;
@@ -16,16 +17,16 @@ header, nav, .brand { display: flex; align-items: center; }
 header { height: 76px; justify-content: space-between; border-bottom: 1px solid var(--line); }
 nav { gap: 2rem; }
 nav a:hover, .return:hover { color: var(--accent); text-decoration: underline; }
-.brand { gap: .65rem; font: bold 1.35rem var(--serif); }
-.brand i { background: var(--ink); color: white; padding: .25rem .45rem; border-radius: 7px 2px; font-style: normal; }
+.brand { gap: .65rem; font: bold 1.35rem var(--heading); }
+.brand i { font-family: var(--mono); background: var(--ink); color: white; padding: .25rem .45rem; border-radius: 7px 2px; font-style: normal; }
 .hero {
   isolation: isolate; position: relative; overflow: hidden; margin: 1.6rem 0 3rem;
   padding: clamp(2rem, 5vw, 4rem); border-radius: 4px;
   background: #152d30; color: #f2faf5;
 }
 .hero > div:first-child { position: relative; z-index: 1; }
-.kicker { font: 600 .875rem Georgia, serif; color: #a8d3c2; letter-spacing: .22em; }
-h1, h2, h3 { font-family: var(--serif); line-height: 1.4; }
+.kicker { font: 600 .875rem var(--mono); color: #a8d3c2; letter-spacing: .22em; }
+h1, h2, h3 { font-family: var(--heading); line-height: 1.4; }
 .hero h1 { font-size: clamp(3.2rem, 8vw, 7rem); letter-spacing: -.07em; margin: 0; }
 .hero h1 span { color: #80e6b6; }
 .intro { font-size: 1.125rem; margin: .4rem 0 1.4rem; }
@@ -55,6 +56,8 @@ h2 { font-size: 1.6rem; }
 .code { background: #dceae0; font: bold 1.2rem Consolas, monospace; }
 .pen { background: #f6e7d8; color: #834b35; font: italic 1.6rem Georgia, serif; }
 .meta, footer { font-size: .875rem; color: var(--muted); }
+.meta time { font-family: var(--mono); }
+.story h2::before { content: ""; display: inline-block; width: .45em; height: .85em; background: #498571; margin-right: .45em; }
 .meta span { margin: 0 .3rem; color: #8e9e90; }
 .entry h3 { font-size: clamp(1.25rem, 2vw, 1.7rem); margin: .6rem 0; }
 .entry p, #about p { margin: 0; color: var(--muted); }
