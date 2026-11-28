@@ -10,7 +10,8 @@
 <header><a class="brand" href="../index.html"><i aria-hidden="true"></i>博客</a>
 <nav aria-label="主导航"><a href="../index.html#articles">文章</a><a href="https://github.com/czydyy/margin-blog">GitHub</a></nav></header>
 <main class="story">
-    <article><div class="meta"><b>技术风险</b><time datetime="2026-11-28">2026.11.28</time></div><h1>一条防火墙规则，为什么会引发全球故障？</h1><p>2019 年 7 月 2 日，使用 Cloudflare 的许多网站同时出现 502 错误。触发故障的是一条刚发布的 Web 应用防火墙（WAF）规则。下面根据 Cloudflare 团队的公开记录，梳理三个影响故障范围的环节。</p>
+    <div class="story-title"><div class="meta"><b>技术风险</b><time datetime="2026-11-28">2026.11.28</time></div><h1>一条防火墙规则，为什么会引发全球故障？</h1></div>
+    <article><p>2019 年 7 月 2 日，使用 Cloudflare 的许多网站同时出现 502 错误。触发故障的是一条刚发布的 Web 应用防火墙（WAF）规则。下面根据 Cloudflare 团队的公开记录，梳理三个影响故障范围的环节。</p>
 <h2 id="section-1">能判断对错，还要量出代价</h2>
 <p>这条规则在处理部分输入时消耗了大量 CPU。当时的测试能检查规则是否给出预期结果，却没有识别出异常的 CPU 开销。即使规则最终做出了正确判断，请求也可能在等待计算完成前超时。</p>
 <h2 id="section-2">发布范围决定了故障范围</h2>
