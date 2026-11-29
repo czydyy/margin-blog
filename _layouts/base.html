@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ page.title | escape }} · 博客</title>
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+  {% feed_meta %}
+</head>
+<body>
+<header><a class="brand" href="{{ '/' | relative_url }}"><i aria-hidden="true"></i>博客</a>
+<nav aria-label="主导航"><a href="{{ '/' | relative_url }}#articles">文章</a><a href="{{ '/contribute.html' | relative_url }}">投稿指南</a><a href="https://github.com/czydyy/margin-blog">GitHub</a></nav></header>
+{{ content }}
+<footer><a href="{{ '/' | relative_url }}">博客</a><a href="https://github.com/czydyy/margin-blog">GitHub 仓库</a><a href="{{ '/feed.xml' | relative_url }}">RSS 订阅</a></footer>
+</body></html>

@@ -1,0 +1,19 @@
+title: 博客
+description: 工程实践与技术风险
+url: https://czydyy.github.io
+baseurl: /margin-blog
+timezone: Asia/Shanghai
+lang: zh-CN
+markdown: kramdown
+highlighter: rouge
+permalink: /posts/:year-:month-:day-:title.html
+plugins:
+  - jekyll-feed
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+future: true

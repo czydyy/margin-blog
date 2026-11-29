@@ -1,0 +1,12 @@
+---
+layout: base
+---
+<main class="story">
+  <div class="story-title">
+    <div class="meta"><b>{{ page.topic | default: '技术文章' | escape }}</b><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time></div>
+    <h1>{{ page.title | escape }}</h1>
+  </div>
+  <article>{{ content }}</article>
+  <aside hidden><nav aria-label="本文目录"><strong>本文目录</strong><ol></ol></nav></aside>
+</main>
+<script defer src="{{ '/assets/contents.js' | relative_url }}"></script>

@@ -98,3 +98,24 @@ aside li { margin: .5rem 0; }
   .mini { flex-basis: 3.6rem; }
   .meta { gap: .45rem; }
 }
+.guide { max-width: 48rem; margin: 3rem auto; }
+.guide h2 { margin: 2rem 0 .6rem; }
+.guide li { margin-bottom: .45rem; }
+.guide a:not(.read), .story article a { color: var(--teal); text-decoration: underline; }
+.guide .read { margin-top: .25rem; }
+.story article { min-width: 0; overflow-wrap: anywhere; }
+.story article img, .guide img { max-width: 100%; height: auto; }
+table { display: block; overflow-x: auto; border-collapse: collapse; }
+th, td { border-bottom: 1px solid var(--line); text-align: left; padding: .65rem .85rem; }
+th { background: #e4eeeb; }
+pre { padding: 1rem; overflow: auto; border-radius: 6px; background: #172b3e; color: #eaf3f7; line-height: 1.65; }
+code { font-family: var(--mono); }
+:not(pre) > code { font-size: .94em; background: #e5eeec; padding: .06em .25em; border-radius: 3px; }
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .nt { color: #b7bdff; }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb { color: #a3e4c3; }
+.highlight .nf, .highlight .nc, .highlight .na { color: #ffce92; }
+.highlight .c, .highlight .c1, .highlight .cm { color: #b1c5d2; }
+@media (max-width: 450px) {
+  header nav { gap: .75rem; }
+  .guide { margin: 2rem 0; }
+}
