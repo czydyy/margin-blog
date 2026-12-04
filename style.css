@@ -821,6 +821,8 @@ time,
 }
 
 .story article h2:hover .heading-anchor,
+.story article h3:hover .heading-anchor,
+.story article h4:hover .heading-anchor,
 .heading-anchor:focus-visible {
   opacity: 1;
 }
@@ -830,8 +832,17 @@ time,
 }
 
 .story article h3 {
+  position: relative;
   margin: 2rem 0 0.75rem;
-  font-size: 1.125rem;
+  font-size: 1.15rem;
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+
+.story article h4 {
+  position: relative;
+  margin: 1.5rem 0 0.6rem;
+  font-size: 1rem;
+  color: var(--ink-secondary);
   scroll-margin-top: calc(var(--header-h) + 1.5rem);
 }
 
@@ -955,12 +966,23 @@ time,
 
 .toc-nav a {
   display: block;
-  padding: 0.38rem 0 0.38rem 1rem;
+  padding: 0.36rem 0 0.36rem 1rem;
   margin-left: -1px;
   border-left: 2px solid transparent;
   font-size: 0.835rem;
   line-height: 1.5;
   color: var(--muted);
+}
+
+.toc-nav .toc-h3 a {
+  padding-left: 1.75rem;
+  font-size: 0.8rem;
+}
+
+.toc-nav .toc-h4 a {
+  padding-left: 2.5rem;
+  font-size: 0.775rem;
+  color: var(--muted-light);
 }
 
 .toc-nav a:hover {

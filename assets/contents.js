@@ -136,7 +136,7 @@
 
   // 4. Table of contents + heading anchor links + scroll-spy active highlight
   if (!sidebar || !article) return;
-  const headings = Array.from(article.querySelectorAll("h2"));
+  const headings = Array.from(article.querySelectorAll("h2, h3, h4"));
   if (headings.length === 0) {
     sidebar.hidden = true;
     return;
@@ -153,8 +153,9 @@
     }
 
     const labelText = heading.textContent.trim();
+    const level = heading.tagName.toLowerCase();
 
-    // Subtle clickable # anchor on h2 hover
+    // Subtle clickable # anchor on heading hover
     if (!heading.querySelector(".heading-anchor")) {
       const anchor = document.createElement("a");
       anchor.className = "heading-anchor";
@@ -165,6 +166,7 @@
     }
 
     const item = document.createElement("li");
+    item.className = `toc-${level}`;
     const link = document.createElement("a");
     link.href = "#" + encodeURIComponent(heading.id);
     link.textContent = labelText;
