@@ -28,9 +28,16 @@ title: 工程实践与技术风险
   {% if featured %}
   <section class="feature glow-card" aria-labelledby="feature-title">
     <div class="feature-copy">
+      {% assign f_gh = site.data.authors[featured.path] %}
+      {% assign f_author = featured.author | default: f_gh.login %}
       <div class="meta">
         <span class="topic-badge" data-topic="{{ featured.topic | escape }}">{{ featured.topic | escape }} · 案例研读</span>
-        {% if featured.author %}<span class="author-meta"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="5.25" r="2.5" stroke="currentColor" stroke-width="1.35"/><path d="M3.25 13.25C3.75 10.9 5.6 9.5 8 9.5C10.4 9.5 12.25 10.9 12.75 13.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>{{ featured.author | escape }}</span></span>{% endif %}
+        <span class="author-meta"{% unless f_author %} data-author-path="{{ featured.path | escape }}" hidden{% endunless %}>
+          {% if f_author %}
+            {% if f_gh.avatar and featured.author == nil %}<img class="author-avatar" src="{{ f_gh.avatar | escape }}" alt="" width="18" height="18" loading="lazy">{% else %}<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="5.25" r="2.5" stroke="currentColor" stroke-width="1.35"/><path d="M3.25 13.25C3.75 10.9 5.6 9.5 8 9.5C10.4 9.5 12.25 10.9 12.75 13.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>{% endif %}
+            <span>{{ f_author | escape }}</span>
+          {% endif %}
+        </span>
         <time datetime="{{ featured.date | date_to_xmlschema }}">{{ featured.date | date: "%Y.%m.%d" }}</time>
       </div>
       <h2 id="feature-title"><a href="{{ featured.url | relative_url }}">{{ featured.title | escape }}</a></h2>
@@ -124,15 +131,19 @@ title: 工程实践与技术风险
           <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
           <p>{{ post.summary | default: post.excerpt | strip_html | strip | truncate: 100 | escape }}</p>
         </div>
+        {% assign p_gh = site.data.authors[post.path] %}
+        {% assign p_author = post.author | default: p_gh.login %}
         <div class="entry-foot">
-          {% if post.author %}
-          <span class="author-meta">
-            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="5.25" r="2.5" stroke="currentColor" stroke-width="1.35"/><path d="M3.25 13.25C3.75 10.9 5.6 9.5 8 9.5C10.4 9.5 12.25 10.9 12.75 13.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
-            <span>{{ post.author | escape }}</span>
+          <span class="author-meta"{% unless p_author %} data-author-path="{{ post.path | escape }}" hidden{% endunless %}>
+            {% if p_author %}
+              {% if p_gh.avatar and post.author == nil %}
+              <img class="author-avatar" src="{{ p_gh.avatar | escape }}" alt="" width="18" height="18" loading="lazy">
+              {% else %}
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="5.25" r="2.5" stroke="currentColor" stroke-width="1.35"/><path d="M3.25 13.25C3.75 10.9 5.6 9.5 8 9.5C10.4 9.5 12.25 10.9 12.75 13.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
+              {% endif %}
+              <span>{{ p_author | escape }}</span>
+            {% endif %}
           </span>
-          {% else %}
-          <span></span>
-          {% endif %}
           <span class="entry-foot-action" aria-hidden="true">
             <span>阅读文章</span>
             <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>

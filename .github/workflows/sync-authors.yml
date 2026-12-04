@@ -1,0 +1,71 @@
+name: Sync Post Authors
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "_posts/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve GitHub author for each post
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p _data
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+
+          repo = os.environ["REPO"]
+          posts = sorted(Path("_posts").glob("*"))
+          lines = []
+
+          for post in posts:
+              rel = post.as_posix()
+              out = subprocess.check_output(
+                  ["gh", "api", f"repos/{repo}/commits?path={rel}&per_page=100"],
+                  text=True,
+              )
+              commits = json.loads(out)
+              login = None
+              url = None
+              if commits:
+                  first = commits[-1]
+                  author = first.get("author") or first.get("committer") or {}
+                  login = author.get("login")
+                  url = author.get("html_url")
+              if not login:
+                  login = os.environ.get("GITHUB_ACTOR", "")
+                  url = f"https://github.com/{login}" if login else ""
+              if login:
+                  lines.append(f"{rel}:")
+                  lines.append(f"  login: {login}")
+                  lines.append(f"  url: {url or f'https://github.com/{login}'}")
+                  lines.append(f"  avatar: https://github.com/{login}.png?size=64")
+
+          Path("_data/authors.yml").write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+          PY
+
+      - name: Commit updated authors map
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet _data/authors.yml && [ -z "$(git status --porcelain _data/authors.yml)" ]; then
+            echo "No author changes."
+            exit 0
+          fi
+          git add _data/authors.yml
+          git commit -m "chore: sync post authors from GitHub commit history"
+          git push

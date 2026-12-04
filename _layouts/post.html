@@ -8,14 +8,21 @@ layout: base
       <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>返回文章列表</span>
     </a>
+    {% assign gh_author = site.data.authors[page.path] %}
+    {% assign author_name = page.author | default: gh_author.login %}
+    {% assign author_url = page.author_url | default: gh_author.url %}
     <div class="meta">
       <span class="topic-badge" data-topic="{{ page.topic | default: '技术文章' | escape }}">{{ page.topic | default: '技术文章' | escape }}</span>
-      {% if page.author %}
-      <span class="author-meta">
-        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="5.25" r="2.5" stroke="currentColor" stroke-width="1.35"/><path d="M3.25 13.25C3.75 10.9 5.6 9.5 8 9.5C10.4 9.5 12.25 10.9 12.75 13.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
-        {% if page.author_url %}<a href="{{ page.author_url | escape }}" target="_blank" rel="noopener noreferrer">{{ page.author | escape }}</a>{% else %}<span>{{ page.author | escape }}</span>{% endif %}
+      <span class="author-meta"{% unless author_name %} data-author-path="{{ page.path | escape }}" hidden{% endunless %}>
+        {% if author_name %}
+          {% if gh_author.avatar and page.author == nil %}
+          <img class="author-avatar" src="{{ gh_author.avatar | escape }}" alt="" width="18" height="18" loading="lazy">
+          {% else %}
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="5.25" r="2.5" stroke="currentColor" stroke-width="1.35"/><path d="M3.25 13.25C3.75 10.9 5.6 9.5 8 9.5C10.4 9.5 12.25 10.9 12.75 13.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
+          {% endif %}
+          {% if author_url %}<a href="{{ author_url | escape }}" target="_blank" rel="noopener noreferrer">{{ author_name | escape }}</a>{% else %}<span>{{ author_name | escape }}</span>{% endif %}
+        {% endif %}
       </span>
-      {% endif %}
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
       <span class="mono-meta" id="reading-time" hidden></span>
     </div>

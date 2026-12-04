@@ -369,10 +369,23 @@ time,
 .author-meta {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.4rem;
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--ink-secondary);
+}
+
+.author-meta[hidden] {
+  display: none;
+}
+
+.author-avatar {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
 .author-meta svg {

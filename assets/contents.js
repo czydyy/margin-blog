@@ -14,6 +14,70 @@
     });
   }
 
+  // 0.2 Fallback: resolve GitHub commit author for newly pushed posts not yet in _data/authors.yml
+  const authorSlots = document.querySelectorAll("[data-author-path]");
+  if (authorSlots.length > 0) {
+    const REPO = "czydyy/margin-blog";
+    const renderAuthorSlot = (slot, info) => {
+      if (!info || !info.login) return;
+      const isPostHeader = Boolean(slot.closest(".story-title"));
+      const img = document.createElement("img");
+      img.className = "author-avatar";
+      img.src = info.avatar || `https://github.com/${encodeURIComponent(info.login)}.png?size=64`;
+      img.alt = "";
+      img.width = 18;
+      img.height = 18;
+      img.loading = "lazy";
+      slot.appendChild(img);
+
+      if (isPostHeader && info.url) {
+        const a = document.createElement("a");
+        a.href = info.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = info.login;
+        slot.appendChild(a);
+      } else {
+        const span = document.createElement("span");
+        span.textContent = info.login;
+        slot.appendChild(span);
+      }
+      slot.hidden = false;
+    };
+
+    for (const slot of authorSlots) {
+      const path = slot.getAttribute("data-author-path");
+      if (!path) continue;
+      const cacheKey = `gh-author:${path}`;
+      try {
+        const cached = sessionStorage.getItem(cacheKey);
+        if (cached) {
+          renderAuthorSlot(slot, JSON.parse(cached));
+          continue;
+        }
+      } catch {}
+
+      fetch(`https://api.github.com/repos/${REPO}/commits?path=${encodeURIComponent(path)}&per_page=100`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((commits) => {
+          if (!Array.isArray(commits) || commits.length === 0) return;
+          const first = commits[commits.length - 1];
+          const actor = first.author || first.committer;
+          if (!actor || !actor.login) return;
+          const info = {
+            login: actor.login,
+            url: actor.html_url || `https://github.com/${actor.login}`,
+            avatar: `https://github.com/${actor.login}.png?size=64`,
+          };
+          try {
+            sessionStorage.setItem(cacheKey, JSON.stringify(info));
+          } catch {}
+          renderAuthorSlot(slot, info);
+        })
+        .catch(() => {});
+    }
+  }
+
   // 0.5 On-demand Mermaid diagram rendering
   const mermaidTargets = [];
   const mermaidBlocks = document.querySelectorAll(
