@@ -2,35 +2,136 @@
 layout: base
 title: 工程实践与技术风险
 ---
-<main id="articles"><h1 class="sr">博客文章</h1>
-{% assign featured = site.posts | where: 'featured', true | first %}
-{% if featured %}<section class="feature" aria-labelledby="feature-title">
-  <div class="feature-copy">
-    <div class="meta"><b>{{ featured.topic | escape }} · 案例研读</b><time datetime="{{ featured.date | date_to_xmlschema }}">{{ featured.date | date: "%Y.%m.%d" }}</time></div>
-    <h2 id="feature-title"><a href="{{ featured.url | relative_url }}">{{ featured.title | escape }}</a></h2>
-    <p>{{ featured.summary | escape }}</p>
-    <a class="read" href="{{ featured.url | relative_url }}">阅读全文</a>
-  </div>
-  <figure class="rollout">
-    <div class="stack" aria-hidden="true"><i class="sheet base"></i><i class="sheet middle"></i><i class="sheet top"></i></div>
-    <figcaption><b>分批发布示意</b><span>规则变更 · 小流量验证 · 逐批扩大范围</span></figcaption>
-  </figure>
-</section>
-{% endif %}
-<section class="archive">
-  <h2>更多文章</h2>
-  <div class="entries">
-    {% for post in site.posts %}
-    {% unless post.url == featured.url %}
-    <article class="entry">
-      {% if post.art == 'notes' %}<div class="mini notes" aria-hidden="true"><i></i><i></i></div>
-      {% else %}<div class="mini trace" aria-hidden="true"><i></i><i></i><i></i></div>{% endif %}
-      <div class="entry-copy"><div class="meta"><b>{{ post.topic | default: '技术文章' | escape }}</b><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time></div>
-        <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-        <p>{{ post.summary | default: post.excerpt | strip_html | strip | truncate: 100 | escape }}</p>
+{% assign latest_post = site.posts | first %}
+<main id="articles">
+  <section class="hero-intro">
+    <div class="hero-main">
+      <div class="hero-eyebrow"><span class="dot" aria-hidden="true"></span>Engineering Notes</div>
+      <h1>工程实践与技术风险</h1>
+      <p>记录系统稳定性、发布治理、代码阅读与知识管理的长期笔记。</p>
+    </div>
+    <div class="hero-stats" aria-label="站点概览">
+      <div class="hero-stat">
+        <span class="hero-stat-label">Articles</span>
+        <span class="hero-stat-value">{{ site.posts | size | prepend: '00' | slice: -2, 2 }}</span>
       </div>
-    </article>
-    {% endunless %}
-    {% endfor %}
-  </div>
-</section></main>
+      {% if latest_post %}
+      <div class="hero-stat">
+        <span class="hero-stat-label">Updated</span>
+        <span class="hero-stat-value">{{ latest_post.date | date: "%Y.%m.%d" }}</span>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  {% assign featured = site.posts | where: 'featured', true | first %}
+  {% if featured %}
+  <section class="feature glow-card" aria-labelledby="feature-title">
+    <div class="feature-copy">
+      <div class="meta">
+        <span class="topic-badge" data-topic="{{ featured.topic | escape }}">{{ featured.topic | escape }} · 案例研读</span>
+        <time datetime="{{ featured.date | date_to_xmlschema }}">{{ featured.date | date: "%Y.%m.%d" }}</time>
+      </div>
+      <h2 id="feature-title"><a href="{{ featured.url | relative_url }}">{{ featured.title | escape }}</a></h2>
+      <p>{{ featured.summary | escape }}</p>
+      <div class="feature-actions">
+        <a class="read" href="{{ featured.url | relative_url }}">
+          <span>阅读全文</span>
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+    <figure class="feature-visual">
+      <div class="visual-topbar" aria-hidden="true">
+        <span>PIPELINE // PROGRESSIVE-ROLLOUT</span>
+        <span class="visual-status">CANARY VERIFIED</span>
+      </div>
+      <div class="feature-visual-canvas">
+        <svg class="rollout-svg" viewBox="0 0 340 190" fill="none" role="img" aria-label="分批发布流量演进示意：1% 灰度、10% 扩展、100% 全量">
+          <defs>
+            <linearGradient id="line-grad" x1="44" y1="95" x2="296" y2="95" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35"/>
+              <stop offset="50%" stop-color="#60a5fa" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.35"/>
+            </linearGradient>
+            <linearGradient id="card-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#18181b"/>
+              <stop offset="100%" stop-color="#111114"/>
+            </linearGradient>
+            <filter id="node-glow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="5" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <!-- Baseline connecting paths -->
+          <path class="rollout-flow" d="M44 95H296" stroke="url(#line-grad)" stroke-width="1.5"/>
+          <path d="M44 95H170" stroke="#3b82f6" stroke-width="1.75"/>
+          <!-- Stage 1 -->
+          <rect x="18" y="48" width="84" height="94" rx="10" fill="url(#card-grad)" stroke="#27272a"/>
+          <circle cx="60" cy="76" r="14" fill="#172554" stroke="#3b82f6" stroke-width="1.25"/>
+          <circle cx="60" cy="76" r="4" fill="#60a5fa"/>
+          <text x="60" y="111" text-anchor="middle" fill="#f4f4f5" font-family="JetBrains Mono, monospace" font-size="12" font-weight="500">1%</text>
+          <text x="60" y="128" text-anchor="middle" fill="#a1a1aa" font-family="Inter, sans-serif" font-size="10">Canary</text>
+          <!-- Stage 2 (Active) -->
+          <rect x="128" y="38" width="84" height="114" rx="10" fill="url(#card-grad)" stroke="#3b82f6" stroke-width="1.25"/>
+          <circle cx="170" cy="72" r="18" fill="#1e3a8a" fill-opacity="0.45" stroke="#60a5fa" stroke-width="1.25" filter="url(#node-glow)"/>
+          <circle cx="170" cy="72" r="5" fill="#93c5fd"/>
+          <text x="170" y="111" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">10%</text>
+          <text x="170" y="129" text-anchor="middle" fill="#93c5fd" font-family="Inter, sans-serif" font-size="10">Verified</text>
+          <!-- Stage 3 -->
+          <rect x="238" y="48" width="84" height="94" rx="10" fill="url(#card-grad)" stroke="#27272a"/>
+          <circle cx="280" cy="76" r="14" fill="#18181b" stroke="#3f3f46" stroke-width="1.25"/>
+          <circle cx="280" cy="76" r="4" fill="#71717a"/>
+          <text x="280" y="111" text-anchor="middle" fill="#d4d4d8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="500">100%</text>
+          <text x="280" y="128" text-anchor="middle" fill="#71717a" font-family="Inter, sans-serif" font-size="10">Global</text>
+        </svg>
+      </div>
+      <figcaption>
+        <b>分批发布示意</b>
+        <span>1% → 10% → 100%</span>
+      </figcaption>
+    </figure>
+  </section>
+  {% endif %}
+
+  <section class="archive">
+    {% if featured %}{% assign archive_count = site.posts | size | minus: 1 %}{% else %}{% assign archive_count = site.posts | size %}{% endif %}
+    <div class="section-head">
+      <div class="section-title-group">
+        <h2>更多文章</h2>
+        <span class="section-count">{{ archive_count }} 篇</span>
+      </div>
+      <span class="mono-meta">ARCHIVE // CHRONOLOGICAL</span>
+    </div>
+    <div class="entries">
+      {% assign idx = 0 %}
+      {% for post in site.posts %}
+      {% unless post.url == featured.url %}
+      {% assign idx = idx | plus: 1 %}
+      <article class="entry glow-card">
+        <div>
+          <div class="entry-head">
+            <span class="topic-badge" data-topic="{{ post.topic | default: '技术文章' | escape }}">{{ post.topic | default: '技术文章' | escape }}</span>
+            <span class="entry-meta-right">
+              <span class="entry-index">#{{ idx | prepend: '00' | slice: -2, 2 }}</span>
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+            </span>
+          </div>
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+          <p>{{ post.summary | default: post.excerpt | strip_html | strip | truncate: 100 | escape }}</p>
+        </div>
+        <div class="entry-foot" aria-hidden="true">
+          <span class="entry-foot-action">
+            <span>阅读文章</span>
+            <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+      </article>
+      {% endunless %}
+      {% endfor %}
+    </div>
+  </section>
+</main>

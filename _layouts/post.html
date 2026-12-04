@@ -1,12 +1,26 @@
 ---
 layout: base
 ---
+<div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar"></div></div>
 <main class="story">
   <div class="story-title">
-    <div class="meta"><b>{{ page.topic | default: '技术文章' | escape }}</b><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time></div>
+    <a class="back-link" href="{{ '/' | relative_url }}">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>返回文章列表</span>
+    </a>
+    <div class="meta">
+      <span class="topic-badge" data-topic="{{ page.topic | default: '技术文章' | escape }}">{{ page.topic | default: '技术文章' | escape }}</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+      <span class="mono-meta" id="reading-time" hidden></span>
+    </div>
     <h1>{{ page.title | escape }}</h1>
+    {% if page.summary %}<p class="story-summary">{{ page.summary | escape }}</p>{% endif %}
   </div>
   <article>{{ content }}</article>
-  <aside hidden><nav aria-label="本文目录"><strong>本文目录</strong><ol></ol></nav></aside>
+  <aside hidden>
+    <nav class="toc-nav" aria-label="本文目录">
+      <strong class="toc-title">本文目录</strong>
+      <ol></ol>
+    </nav>
+  </aside>
 </main>
-<script defer src="{{ '/assets/contents.js' | relative_url }}"></script>

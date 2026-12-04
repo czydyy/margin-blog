@@ -3,13 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{{ page.title | escape }} · 博客</title>
+  <title>{{ page.title | escape }} · {{ site.title | default: '博客' }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
   {% feed_meta %}
 </head>
 <body>
-<header><a class="brand" href="{{ '/' | relative_url }}"><i aria-hidden="true"></i>博客</a>
-<nav aria-label="主导航"><a href="{{ '/' | relative_url }}#articles">文章</a><a href="{{ '/contribute.html' | relative_url }}">投稿指南</a><a href="https://github.com/czydyy/margin-blog">GitHub</a></nav></header>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" fill="#09090b"/>
+        <path d="M7.5 16.5V7.5L12 12.5L16.5 7.5V16.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>{{ site.title | default: '博客' }}</span>
+      <span class="brand-sub">{{ site.description | escape }}</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="{{ '/' | relative_url }}#articles">文章</a>
+      <a href="{{ '/contribute.html' | relative_url }}">投稿指南</a>
+      <a href="https://github.com/czydyy/margin-blog" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+</header>
+<div class="page-shell">
 {{ content }}
-<footer><a href="{{ '/' | relative_url }}">博客</a><a href="https://github.com/czydyy/margin-blog">GitHub 仓库</a><a href="{{ '/feed.xml' | relative_url }}">RSS 订阅</a></footer>
-</body></html>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>{{ site.title | default: '博客' }} · {{ site.description | escape }}</span>
+    <div class="footer-links">
+      <a href="{{ '/' | relative_url }}">首页</a>
+      <a href="{{ '/contribute.html' | relative_url }}">投稿指南</a>
+      <a href="https://github.com/czydyy/margin-blog" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS 订阅</a>
+    </div>
+  </div>
+</footer>
+<script defer src="{{ '/assets/contents.js' | relative_url }}"></script>
+</body>
+</html>
