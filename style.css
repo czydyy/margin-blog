@@ -1016,6 +1016,27 @@ time,
   border-left-color: var(--accent);
 }
 
+/* Comments (Giscus) */
+.comments {
+  grid-column: 1;
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.comments-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.comments-head h2 {
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
 /* Guide Page */
 .guide {
   max-width: 46rem;

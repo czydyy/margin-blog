@@ -17,3 +17,12 @@ defaults:
       layout: post
 
 future: true
+
+giscus:
+  repo: czydyy/margin-blog
+  repo_id: R_kgDOV_D93Q
+  category: Announcements
+  category_id: DIC_kwDOV_D93c4DMpmL
+  mapping: pathname
+  theme: light
+  lang: zh-CN
