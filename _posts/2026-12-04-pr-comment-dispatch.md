@@ -469,5 +469,17 @@ async createWorkflowDispatch(
       : await this.getDefaultBranch(cmd.repository)
 ```
 
+最后，就是回复小火箭表情了
+
+```ts
+    // Add the "rocket" reaction to the comment
+    if (inputs.reactions)
+      await githubHelperReaction.tryAddReaction(
+        github.context.repo,
+        commentId,
+        'rocket'
+      )
+```
+
 至此 slash_command_dispatch.yml 任务完成了，一个评论的任务也完成了。
 
