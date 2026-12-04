@@ -101,7 +101,7 @@ title: 工程实践与技术风险
     {% if featured %}{% assign archive_count = site.posts | size | minus: 1 %}{% else %}{% assign archive_count = site.posts | size %}{% endif %}
     <div class="section-head">
       <div class="section-title-group">
-        <h2>更多文章</h2>
+        <h2>{% if featured %}更多文章{% else %}全部文章{% endif %}</h2>
         <span class="section-count">{{ archive_count }} 篇</span>
       </div>
       <span class="mono-meta">ARCHIVE // CHRONOLOGICAL</span>

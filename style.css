@@ -616,6 +616,10 @@ time,
   gap: 1.125rem;
 }
 
+.entries:has(> :only-child) {
+  grid-template-columns: 1fr;
+}
+
 .entry {
   display: flex;
   flex-direction: column;
