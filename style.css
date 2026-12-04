@@ -366,6 +366,26 @@ time,
   color: var(--muted);
 }
 
+.author-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.author-meta svg {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.author-meta a:hover {
+  color: var(--accent);
+}
+
 /* Interactive Pointer Sheen Surface */
 .glow-card {
   position: relative;

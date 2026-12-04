@@ -30,6 +30,7 @@ title: 工程实践与技术风险
     <div class="feature-copy">
       <div class="meta">
         <span class="topic-badge" data-topic="{{ featured.topic | escape }}">{{ featured.topic | escape }} · 案例研读</span>
+        {% if featured.author %}<span class="author-meta"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="5.25" r="2.5" stroke="currentColor" stroke-width="1.35"/><path d="M3.25 13.25C3.75 10.9 5.6 9.5 8 9.5C10.4 9.5 12.25 10.9 12.75 13.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>{{ featured.author | escape }}</span></span>{% endif %}
         <time datetime="{{ featured.date | date_to_xmlschema }}">{{ featured.date | date: "%Y.%m.%d" }}</time>
       </div>
       <h2 id="feature-title"><a href="{{ featured.url | relative_url }}">{{ featured.title | escape }}</a></h2>
@@ -123,8 +124,16 @@ title: 工程实践与技术风险
           <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
           <p>{{ post.summary | default: post.excerpt | strip_html | strip | truncate: 100 | escape }}</p>
         </div>
-        <div class="entry-foot" aria-hidden="true">
-          <span class="entry-foot-action">
+        <div class="entry-foot">
+          {% if post.author %}
+          <span class="author-meta">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="5.25" r="2.5" stroke="currentColor" stroke-width="1.35"/><path d="M3.25 13.25C3.75 10.9 5.6 9.5 8 9.5C10.4 9.5 12.25 10.9 12.75 13.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
+            <span>{{ post.author | escape }}</span>
+          </span>
+          {% else %}
+          <span></span>
+          {% endif %}
+          <span class="entry-foot-action" aria-hidden="true">
             <span>阅读文章</span>
             <svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>

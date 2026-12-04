@@ -27,6 +27,7 @@ PDF 和 Office 文档以原文件提供。想让它们出现在文章列表里�
 ```markdown
 ---
 title: "一次发布变更的复盘"
+author: 张三
 topic: 工程实践
 summary: 记录这次变更的影响、排查过程和验证结果。
 ---

@@ -10,6 +10,12 @@ layout: base
     </a>
     <div class="meta">
       <span class="topic-badge" data-topic="{{ page.topic | default: '技术文章' | escape }}">{{ page.topic | default: '技术文章' | escape }}</span>
+      {% if page.author %}
+      <span class="author-meta">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="5.25" r="2.5" stroke="currentColor" stroke-width="1.35"/><path d="M3.25 13.25C3.75 10.9 5.6 9.5 8 9.5C10.4 9.5 12.25 10.9 12.75 13.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
+        {% if page.author_url %}<a href="{{ page.author_url | escape }}" target="_blank" rel="noopener noreferrer">{{ page.author | escape }}</a>{% else %}<span>{{ page.author | escape }}</span>{% endif %}
+      </span>
+      {% endif %}
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
       <span class="mono-meta" id="reading-time" hidden></span>
     </div>
