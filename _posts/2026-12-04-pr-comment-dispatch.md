@@ -10,9 +10,9 @@ summary: 以 vLLM Ascend 社区的 slash_command_dispatch.yml 为例，沿着 Gi
 
 ## slash_command_dispatch.yml
 
-一个命令评论后，能够被识别，依赖于github 的 webhook event https://docs.github.com/en/webhooks/webhook-events-and-payloads。webhook是github的一种通知机制，顾名思义，网页钩子，当网页端发生某些event的时候，做一些动作。
+一个命令评论后，能够被识别，依赖于 GitHub 的 [webhook event](https://docs.github.com/en/webhooks/webhook-events-and-payloads)。webhook 是 GitHub 的一种通知机制，顾名思义，网页钩子，当网页端发生某些 event 的时候，做一些动作。
 
-vllm ascend 在社区slash_command_dispatch.yml 里面 监听了 issue_comment https://docs.github.com/en/webhooks/webhook-events-and-payloads#issue_comment 这个webhook event，以及对应的created action_type。
+vllm ascend 在社区 `slash_command_dispatch.yml` 里面监听了 [issue_comment](https://docs.github.com/en/webhooks/webhook-events-and-payloads#issue_comment) 这个 webhook event，以及对应的 `created` action_type。
 
 ```yaml
 name: Slash Command Dispatch
@@ -60,7 +60,7 @@ X-GitHub-Event: issue_comment
 }
 ```
 
-但是action是github页面自己的，github相应的也提供了变量去获取，即github.event，获取到的就是playload，支持的playload，也可以在 https://docs.github.com/en/webhooks/webhook-events-and-payloads#issue_comment 里面看到。
+但是 action 是 GitHub 页面自己的，GitHub 相应地也提供了变量去获取，即 `github.event`，获取到的就是 payload，支持的 payload 也可以在 [issue_comment Webhook 文档](https://docs.github.com/en/webhooks/webhook-events-and-payloads#issue_comment) 里面看到。
 
 ```
 github.event.issue.pull_request != null
@@ -139,7 +139,7 @@ comment 同样也是一个object，对应的字段如下：
 
 #### 执行
 
-入口就在 main.ts的里面，定义了一个异步函数 'async function run(): Promise<void>'，然后直接调用。逐行解析代码。https://github.com/peter-evans/slash-command-dispatch/blob/v5/src/main.ts。
+入口就在 [main.ts](https://github.com/peter-evans/slash-command-dispatch/blob/v5/src/main.ts) 的里面，定义了一个异步函数 `async function run(): Promise<void>`，然后直接调用。下面逐行解析代码。
 
 ```mermaid
 
@@ -219,7 +219,7 @@ try {
     }
 ```
 
-前面在yaml里面，用的playload是github.event，为什么在这部使用的是github.context.playload，gihub.context.playload 来源于@actions/github。看看context是怎么被构造的，就一目了然了。https://github.com/actions/toolkit/blob/main/packages/github/src/context.ts
+前面在 yaml 里面用的 payload 是 `github.event`，为什么在这里使用的是 `github.context.payload`？`github.context.payload` 来源于 `@actions/github`，看看 [context.ts 源码](https://github.com/actions/toolkit/blob/main/packages/github/src/context.ts) 中 context 是怎么被构造的，就一目了然了。
 
 ![image-20261204191642476](../assets/pr-comment-dispatch/image-20261204191642476.png)
 
@@ -238,11 +238,11 @@ try {
 
 它是读取 process.env.GITHUB_EVENT_PATH json文件解析来的。新的问题来了，GITHUB_EVENT_PATH怎么来的，下面有什么？
 
-先说GITHUB_EVENT_PATH里面的东西是什么？https://github.com/actions/runner/blob/main/src/Runner.Worker/ExecutionContext.cs#L1322
+先说 `GITHUB_EVENT_PATH` 里面的东西是什么？可以参考 [ExecutionContext.cs#L1322](https://github.com/actions/runner/blob/main/src/Runner.Worker/ExecutionContext.cs#L1322)：
 
 ![image-20261204192151542](../assets/pr-comment-dispatch/image-20261204192151542.png)
 
-就是这函数，负责把github.event的playload写入到json文件中，那GITHUB_EVENT_PATH，上面的图片可以看到了设置了event_path以及对应值，而这个两个函数，就把event_path转换成了 https://github.com/actions/runner/blob/main/src/Runner.Worker/GitHubContext.cs#L52
+就是这个函数负责把 `github.event` 的 payload 写入到 json 文件中。上面图片里可以看到设置了 `event_path` 以及对应值，而这两个函数就把 `event_path` 转换成了环境变量（见 [GitHubContext.cs#L52](https://github.com/actions/runner/blob/main/src/Runner.Worker/GitHubContext.cs#L52)）：
 
 ![image-20261204192628452](../assets/pr-comment-dispatch/image-20261204192628452.png)
 
