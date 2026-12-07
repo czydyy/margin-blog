@@ -1,4 +1,5 @@
 (() => {
+  const CURRENT_SCRIPT_SRC = document.currentScript ? document.currentScript.src : "";
   const COPY_ICON =
     '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 10.5H3A1.5 1.5 0 0 1 1.5 9V3A1.5 1.5 0 0 1 3 1.5H9A1.5 1.5 0 0 1 10.5 3V3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
   const CHECK_ICON =
@@ -103,16 +104,26 @@
   }
 
   if (mermaidTargets.length > 0) {
-    const script = document.createElement("script");
-    script.src = "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js";
-    script.async = true;
-    script.onload = () => {
+    const localMermaidSrc = CURRENT_SCRIPT_SRC
+      ? new URL("mermaid.min.js", CURRENT_SCRIPT_SRC).href
+      : "/margin-blog/assets/mermaid.min.js";
+    const renderMermaid = () => {
       if (window.mermaid) {
         window.mermaid.initialize({ startOnLoad: false, theme: "neutral" });
         window.mermaid.run({ nodes: mermaidTargets });
       }
     };
-    document.head.appendChild(script);
+    const loadScript = (src, fallbackSrc) => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.async = true;
+      script.onload = renderMermaid;
+      if (fallbackSrc) {
+        script.onerror = () => loadScript(fallbackSrc, null);
+      }
+      document.head.appendChild(script);
+    };
+    loadScript(localMermaidSrc, "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js");
   }
 
   // 1. Code block copy buttons (works on posts & guide pages)
